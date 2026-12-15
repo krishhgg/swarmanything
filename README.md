@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/assets/swarmanything.svg" width="88" height="88" alt="swarmanything logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img src="docs/assets/logo-light.svg" width="88" height="88" alt="swarmanything logo">
+  </picture>
 </p>
 
 <h1 align="center">swarmanything</h1>

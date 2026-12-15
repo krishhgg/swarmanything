@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-112 -112 224 224" role="img" aria-label="swarmanything">
-  <style>g {fill: #121318} @media (prefers-color-scheme:dark){g {fill: #f4f4f2}}</style>
+  <style>g {fill: #121318}</style>
   <defs>
     <path id="wing" d="M0 -100 C13 -100 22 -90 20 -76 C17 -53 -4 -34 -31 -31 C-12 -53 -21 -64 -21 -80 C-21 -91 -12 -100 0 -100 Z"/>
   </defs>
