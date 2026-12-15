@@ -1,0 +1,45 @@
+# Leave parsing and execution to zsh. Accept only a single tool or a literal
+# chain of Git inspections that all resolve to the same executable.
+() {
+  emulate -L zsh
+  local -a words=( "${(@z)ZSH_EXECUTION_STRING}" )
+  local name=$words[1] word extra='' chain_checked=0
+  [[ ( $name = git || $name = python3 ) &&
+     -z ${(k)parameters[(I)DYLD_*]} && -z ${(k)parameters[(I)xcrun*]} &&
+     -z ${(k)parameters[(I)XCRUN*]} ]] || return 0
+  if (( ${+aliases[$name]} || ${+functions[$name]} || ${+DEVELOPER_DIR} ||
+        ${+TOOLCHAINS} || ${+VIRTUAL_ENV} || ${+CONDA_PREFIX} || ${+__PYVENV_LAUNCHER__} ||
+        ${+PYTHONEXECUTABLE} || ${+GIT_EXEC_PATH} )); then return 0; fi
+  for word in "${words[@]}"; do
+    case ${(Q)word} in
+      '&&')
+        (( chain_checked )) && continue
+        [[ $name = git && ${#ZSH_EXECUTION_STRING} -le 4096 ]] || return 0
+        local MATCH MBEGIN MEND
+        local -a match mbegin mend
+        local simple='git (status|diff|log|show|rev-parse|ls-files)( [A-Za-z0-9_./=@:+%-]+)*'
+        local chain="^$simple( && $simple)+$"
+        [[ $ZSH_EXECUTION_STRING =~ $chain ]] || return 0
+        chain_checked=1 ;;
+      ';'|'||'|'|'|'|&'|'&'|'&!'|'&|'|'('|')'|'-Z'|'-nostdinc'|'-nostdsysteminc') return 0 ;;
+    esac
+  done
+  # A quoted argument can look like a chain to the startup file's quick check.
+  (( chain_checked )) || [[ ! -w /tmp && ! -w ${TMPDIR:-/tmp} ]] || return 0
+  if (( ${+SDKROOT} )); then
+    [[ $SDKROOT = @SDKROOT@ ]] || return 0
+  else
+    if (( ${+CPATH} || ${+LIBRARY_PATH} )); then return 0; fi
+    extra="SDKROOT=@SDKROOT@ CPATH=@CPATH@ LIBRARY_PATH=@LIBRARY_PATH@ "
+  fi
+  [[ $(
+        local -A _sa_meta
+        builtin whence -p -- "$name" &&
+        builtin zmodload -F zsh/stat b:zstat &&
+@FILES@
+        exec /usr/bin/xcode-select -p
+     ) = "/usr/bin/$name"$'\n'@DEVELOPER@ ]] 2>/dev/null || return 0
+  # Let zsh decide whether to exec the command. A shell function would leave
+  # an extra parent alive and change SHLVL for a one-line command.
+  builtin alias -- "$name=command /usr/bin/env _=/usr/bin/$name ${extra}MANPATH=@MANPATH@\"\${MANPATH-}\" @DEVELOPER@/usr/bin/$name"
+}

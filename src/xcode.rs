@@ -1,0 +1,192 @@
+//! Preserve Apple's tool choice and child environment for repeated lookups.
+use super::{Result, compare};
+use serde_json::{Value, json};
+use std::collections::BTreeMap;
+use std::fmt::Write;
+use std::fs;
+use std::os::unix::fs::MetadataExt;
+use std::path::Path;
+use std::process::Command;
+
+pub const FILE: &str = "xcode.zsh";
+const TOOLS: [&str; 2] = ["git", "python3"];
+const SELECT: &str = "/usr/bin/xcode-select";
+const LOOKUP: &str = "/usr/bin/xcrun";
+const DEVS: [&str; 2] = [
+    "/Applications/Xcode.app/Contents/Developer",
+    "/Library/Developer/CommandLineTools",
+];
+const ADDED: [&str; 4] = ["SDKROOT", "CPATH", "LIBRARY_PATH", "MANPATH"];
+
+fn clean(path: &str) -> Command {
+    let mut cmd = Command::new(path);
+    cmd.current_dir("/")
+        .env_clear()
+        .env("HOME", "/var/empty")
+        .env("PATH", "/usr/bin:/bin")
+        .env("GIT_CONFIG_NOSYSTEM", "1")
+        .env("GIT_CONFIG_GLOBAL", "/dev/null");
+    cmd
+}
+
+fn read(cmd: &mut Command) -> Result<String> {
+    let result = cmd.output()?;
+    if !result.status.success() || !result.stderr.is_empty() {
+        return Err("could not confirm the selected Apple developer tools".into());
+    }
+    Ok(String::from_utf8(result.stdout)?)
+}
+
+fn developer() -> Result<String> {
+    let path = read(clean(SELECT).arg("-p"))?;
+    let path = path.trim_end();
+    if !DEVS.contains(&path) {
+        return Err("custom developer directory, using the system launchers".into());
+    }
+    Ok(path.to_owned())
+}
+
+fn fingerprint(dev: &str, sdk: &str) -> Result<Value> {
+    let mut files = Vec::new();
+    for path in [
+        dev,
+        sdk,
+        LOOKUP,
+        SELECT,
+        "/usr/bin/git",
+        "/usr/bin/python3",
+        &format!("{dev}/usr/bin/git"),
+        &format!("{dev}/usr/bin/python3"),
+    ] {
+        let m = fs::metadata(path)?;
+        if m.uid() != 0 || m.mode() & 0o002 != 0 {
+            return Err("expected system-owned developer tools".into());
+        }
+        files.push((path.to_owned(), m.dev(), m.ino(), m.ctime(), m.len()));
+    }
+    Ok(json!(files))
+}
+
+type Vars = BTreeMap<String, String>;
+
+fn capture(tool: &str, path: &str, vars: &Vars) -> Result<Vars> {
+    let mut cmd = clean(path);
+    cmd.envs(vars);
+    if tool == "git" {
+        cmd.args(["-c", "alias.sa-check=!/usr/bin/env -0", "sa-check"]);
+    } else {
+        cmd.args(["-ISB", "-c", "import os,sys; sys.stdout.buffer.write(b'\\0'.join(k+b'='+v for k,v in os.environb.items()))"]);
+    }
+    let output = read(&mut cmd)?;
+    let mut fields = Vars::new();
+    for entry in output.split_terminator('\0') {
+        let (key, value) = entry.split_once('=').ok_or("invalid tool environment")?;
+        fields.insert(key.to_owned(), value.to_owned());
+    }
+    Ok(fields)
+}
+
+/// Both tools must agree on the environment. The snapshot contains only the
+/// values added by the launchers in an empty environment, never user variables.
+pub fn probe() -> Result<Value> {
+    let dev = developer()?;
+    let system = capture("git", "/usr/bin/git", &Vars::new())?;
+    let mut added = Vars::new();
+    for key in ADDED {
+        if let Some(item) = system.get(key) {
+            added.insert(key.to_owned(), item.clone());
+        }
+    }
+    let sdk = added.get("SDKROOT").ok_or("no SDK reported")?;
+    let man = added.get("MANPATH").ok_or("no manual path reported")?;
+    let files = fingerprint(&dev, sdk)?;
+    for tool in TOOLS {
+        let path = format!("{dev}/usr/bin/{tool}");
+        if read(clean(LOOKUP).args(["--find", tool]))?.trim_end() != path {
+            return Err("unexpected developer tool selection".into());
+        }
+        for explicit in [false, true] {
+            let mut input = Vars::new();
+            let mut output = added.clone();
+            if explicit {
+                input.insert("SDKROOT".into(), sdk.clone());
+                input.insert("MANPATH".into(), "/sample:/path".into());
+                output = input.clone();
+                output.insert("MANPATH".into(), format!("{man}/sample:/path"));
+            }
+            if capture(tool, &format!("/usr/bin/{tool}"), &input)? != capture(tool, &path, &output)?
+            {
+                return Err(format!("the selected {tool} has a different environment").into());
+            }
+        }
+    }
+    Ok(json!({"format": 1, "developer": dev, "added": added, "files": files}))
+}
+
+pub fn load(dir: &Path) -> Result<Value> {
+    let profile: Value = serde_json::from_slice(&fs::read(dir.join("profile.json"))?)?;
+    let dev = developer()?;
+    let sdk = profile["added"]["SDKROOT"].as_str().ok_or("missing SDK")?;
+    if profile["format"] != 1
+        || profile["developer"] != dev
+        || profile["files"] != fingerprint(&dev, sdk)?
+    {
+        return Err("developer tools changed, using system launchers until reinstalled".into());
+    }
+    Ok(profile)
+}
+
+fn literal(value: &Value) -> Result<String> {
+    let path = value.as_str().ok_or("missing tool path")?;
+    if !path.starts_with('/')
+        || !path
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"/: ._+-".contains(&b))
+    {
+        return Err("unsupported developer tool path".into());
+    }
+    Ok(format!("'{path}'"))
+}
+
+pub fn script(profile: &Value) -> Result<String> {
+    let mut code =
+        include_str!("xcode.zsh.in").replace("@DEVELOPER@", &literal(&profile["developer"])?);
+    for key in ADDED {
+        code = code.replace(&format!("@{key}@"), &literal(&profile["added"][key])?);
+    }
+    let mut guards = String::new();
+    for file in profile["files"]
+        .as_array()
+        .ok_or("missing developer tools")?
+    {
+        writeln!(
+            guards,
+            "        builtin zstat -H _sa_meta {} &&",
+            literal(&file[0])?
+        )?;
+        writeln!(
+            guards,
+            "        [[ $_sa_meta[device]:$_sa_meta[inode]:$_sa_meta[ctime]:$_sa_meta[size] = {}:{}:{}:{} ]] &&",
+            file[1], file[2], file[3], file[4]
+        )?;
+    }
+    Ok(code.replace("@FILES@", guards.trim_end()))
+}
+
+pub fn compare_chains(root: &Path, hook: &str) -> Result<Value> {
+    // This Git operation has stable output and works outside a repository.
+    const PAIR: &str = "git rev-parse --local-env-vars && git rev-parse --local-env-vars";
+    let setup =
+        format!("ZSH_EXECUTION_STRING='{PAIR}'\n{hook}\n(( ${{+aliases[git]}} )) || exit 72");
+    compare::pairs(|_, enabled| {
+        let start = if enabled { setup.as_str() } else { "" };
+        // Zsh expands aliases at parse time. Reparse only the fixed literal above.
+        // An explicit exit keeps the shell alive to collect both child CPU times.
+        let code = format!("[[ -w /tmp ]] || exit 73\n{start}\nbuiltin eval '{PAIR}'\nexit $?");
+        let mut cmd = clean("/bin/zsh");
+        cmd.env("ZDOTDIR", root)
+            .env("SWARMANYTHING_AGENT", "1")
+            .args(["-fc", &code]);
+        cmd
+    })
+}

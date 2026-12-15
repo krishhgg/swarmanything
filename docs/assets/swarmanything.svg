@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-112 -112 224 224" role="img" aria-label="swarmanything">
+  <style>g {fill: #121318} @media (prefers-color-scheme:dark){g {fill: #f4f4f2}}</style>
+  <defs>
+    <path id="wing" d="M0 -100 C13 -100 22 -90 20 -76 C17 -53 -4 -34 -31 -31 C-12 -53 -21 -64 -21 -80 C-21 -91 -12 -100 0 -100 Z"/>
+  </defs>
+  <g transform="rotate(-135)">
+    <use href="#wing"/>
+    <use href="#wing" transform="rotate(45)"/>
+    <use href="#wing" transform="rotate(90)"/>
+    <use href="#wing" transform="rotate(135)"/>
+    <use href="#wing" transform="rotate(180)"/>
+    <use href="#wing" transform="rotate(225)"/>
+    <use href="#wing" transform="rotate(270)"/>
+    <use href="#wing" transform="rotate(315)"/>
+  </g>
+</svg>

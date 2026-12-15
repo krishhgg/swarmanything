@@ -1,0 +1,15 @@
+
+# >>> swarmanything v1 >>>
+if [[ ! -o interactive && -o aliases && ! -o xtrace && -z ${SWARMANYTHING_DISABLE-} &&
+      ( ! -o login || ${(%):-%N} = */.zlogin ) &&
+      ( ${CODEX_SANDBOX-} = seatbelt || -n ${CODEX_THREAD_ID-} || -n ${CLAUDECODE-} ||
+        -n ${CURSOR_AGENT-} || ${SWARMANYTHING_AGENT-} = 1 ) &&
+      ( ${ZSH_EXECUTION_STRING-} = 'git '* || ${ZSH_EXECUTION_STRING-} = 'python3 '* ) &&
+      ${ZSH_EXECUTION_STRING-} != *'$('* && ${ZSH_EXECUTION_STRING-} != *'`'* &&
+      ( ( ! -w /tmp && ! -w ${TMPDIR:-/tmp} )@WRITABLE@ ) &&
+      -r "${ZDOTDIR:-$HOME}/.swarmanything/xcode.zsh" ]] &&
+   (( ! ${#galiases} && ! ${+aliases[command]} && ! ${+functions[command]} &&
+      ! ${+aliases[builtin]} && ! ${+functions[builtin]} )); then
+  builtin source "${ZDOTDIR:-$HOME}/.swarmanything/xcode.zsh"
+fi
+# <<< swarmanything v1 <<<

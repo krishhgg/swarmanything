@@ -1,0 +1,27 @@
+{
+  "runs": [
+    {"pair": 0, "variant": "stock", "command": "git status --short && git diff", "wall_ms": 7274.407, "released_ms": 7240.387, "cpu_ms": 874.552, "launcher_errors": 128, "correct": 32},
+    {"pair": 0, "variant": "enabled", "command": "git status --short && git diff", "wall_ms": 92.307, "released_ms": 58.624, "cpu_ms": 584.414, "launcher_errors": 0, "correct": 32},
+    {"pair": 1, "variant": "enabled", "command": "git status --short && git diff", "wall_ms": 89.352, "released_ms": 58.175, "cpu_ms": 571.97, "launcher_errors": 0, "correct": 32},
+    {"pair": 1, "variant": "stock", "command": "git status --short && git diff", "wall_ms": 7121.871, "released_ms": 7085.866, "cpu_ms": 867.715, "launcher_errors": 128, "correct": 32},
+    {"pair": 2, "variant": "stock", "command": "git status --short && git diff", "wall_ms": 7120.34, "released_ms": 7087.891, "cpu_ms": 876.126, "launcher_errors": 128, "correct": 32},
+    {"pair": 2, "variant": "enabled", "command": "git status --short && git diff", "wall_ms": 94.2, "released_ms": 60.875, "cpu_ms": 597.838, "launcher_errors": 0, "correct": 32},
+    {"pair": 3, "variant": "enabled", "command": "git status --short && git diff", "wall_ms": 91.072, "released_ms": 59.146, "cpu_ms": 594.028, "launcher_errors": 0, "correct": 32},
+    {"pair": 3, "variant": "stock", "command": "git status --short && git diff", "wall_ms": 6796.804, "released_ms": 6764.694, "cpu_ms": 838.217, "launcher_errors": 128, "correct": 32},
+    {"pair": 4, "variant": "stock", "command": "git status --short && git diff", "wall_ms": 6555.373, "released_ms": 6523.089, "cpu_ms": 828.038, "launcher_errors": 128, "correct": 32},
+    {"pair": 4, "variant": "enabled", "command": "git status --short && git diff", "wall_ms": 84.546, "released_ms": 53.599, "cpu_ms": 545.785, "launcher_errors": 0, "correct": 32}
+  ],
+  "summary": [
+    {"command": "git status --short && git diff", "variant": "stock", "correct": 160, "launcher_errors": 640, "wall_ms": {"median": 7120.34, "minimum": 6555.373, "maximum": 7274.407}, "released_ms": {"median": 7085.866, "minimum": 6523.089, "maximum": 7240.387}, "cpu_ms": {"median": 867.715, "minimum": 828.038, "maximum": 876.126}},
+    {"command": "git status --short && git diff", "variant": "enabled", "correct": 160, "launcher_errors": 0, "wall_ms": {"median": 91.072, "minimum": 84.546, "maximum": 94.2}, "released_ms": {"median": 58.624, "minimum": 53.599, "maximum": 60.875}, "cpu_ms": {"median": 584.414, "minimum": 545.785, "maximum": 597.838}}
+  ],
+  "login": false,
+  "brew": false,
+  "writable_chains": true,
+  "profile": "read-only",
+  "workers": 32,
+  "waiters": 0,
+  "trials": 5,
+  "sha256": "ca55f06806ab09035b4f5b29a140fa65ad42c023bbda1ef5fd90a8a69147aa49",
+  "codex": "codex-cli 0.177.3"
+}

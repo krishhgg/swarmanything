@@ -1,0 +1,19 @@
+[package]
+name = "swarmanything"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Skips the Apple developer tool lookups that slow down git and python3 in coding agent shells on macOS."
+license = "MIT"
+repository = "https://github.com/krishhgg/swarmanything"
+publish = false
+
+[dependencies]
+nix = { version = "0.32", default-features = false, features = ["resource", "user"] }
+serde_json = "1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+incompatible_msrv = "deny"

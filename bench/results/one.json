@@ -1,0 +1,681 @@
+{
+  "summary": [
+    {
+      "command": "git status --short",
+      "variant": "stock",
+      "correct": 9,
+      "launcher_errors": 18,
+      "wall_ms": {
+        "median": 618.526,
+        "minimum": 609.069,
+        "maximum": 696.756
+      },
+      "released_ms": {
+        "median": 615.951,
+        "minimum": 606.184,
+        "maximum": 693.487
+      },
+      "cpu_ms": {
+        "median": 9.094,
+        "minimum": 8.767,
+        "maximum": 10.717
+      }
+    },
+    {
+      "command": "git status --short",
+      "variant": "enabled",
+      "correct": 9,
+      "launcher_errors": 0,
+      "wall_ms": {
+        "median": 10.741,
+        "minimum": 9.815,
+        "maximum": 11.108
+      },
+      "released_ms": {
+        "median": 7.626,
+        "minimum": 7.241,
+        "maximum": 8.275
+      },
+      "cpu_ms": {
+        "median": 8.119,
+        "minimum": 7.636,
+        "maximum": 8.324
+      }
+    },
+    {
+      "command": "python3 -B check.py",
+      "variant": "stock",
+      "correct": 9,
+      "launcher_errors": 18,
+      "wall_ms": {
+        "median": 620.067,
+        "minimum": 615.466,
+        "maximum": 640.932
+      },
+      "released_ms": {
+        "median": 616.417,
+        "minimum": 612.28,
+        "maximum": 638.408
+      },
+      "cpu_ms": {
+        "median": 20.494,
+        "minimum": 20.24,
+        "maximum": 20.971
+      }
+    },
+    {
+      "command": "python3 -B check.py",
+      "variant": "enabled",
+      "correct": 9,
+      "launcher_errors": 0,
+      "wall_ms": {
+        "median": 22.636,
+        "minimum": 22.13,
+        "maximum": 24.042
+      },
+      "released_ms": {
+        "median": 19.652,
+        "minimum": 18.888,
+        "maximum": 20.86
+      },
+      "cpu_ms": {
+        "median": 19.416,
+        "minimum": 18.991,
+        "maximum": 20.411
+      }
+    },
+    {
+      "command": "git diff",
+      "variant": "stock",
+      "correct": 9,
+      "launcher_errors": 18,
+      "wall_ms": {
+        "median": 634.89,
+        "minimum": 603.691,
+        "maximum": 655.175
+      },
+      "released_ms": {
+        "median": 632.338,
+        "minimum": 601.171,
+        "maximum": 651.702
+      },
+      "cpu_ms": {
+        "median": 9.521,
+        "minimum": 8.26,
+        "maximum": 10.434
+      }
+    },
+    {
+      "command": "git diff",
+      "variant": "enabled",
+      "correct": 9,
+      "launcher_errors": 0,
+      "wall_ms": {
+        "median": 10.814,
+        "minimum": 9.879,
+        "maximum": 11.701
+      },
+      "released_ms": {
+        "median": 8.054,
+        "minimum": 6.992,
+        "maximum": 8.488
+      },
+      "cpu_ms": {
+        "median": 8.149,
+        "minimum": 7.267,
+        "maximum": 8.904
+      }
+    }
+  ],
+  "runs": [
+    {
+      "pair": 0,
+      "variant": "stock",
+      "command": "git status --short",
+      "wall_ms": 696.756,
+      "released_ms": 693.487,
+      "cpu_ms": 10.717,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 0,
+      "variant": "enabled",
+      "command": "git status --short",
+      "wall_ms": 10.98,
+      "released_ms": 7.777,
+      "cpu_ms": 8.201,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 1,
+      "variant": "enabled",
+      "command": "git status --short",
+      "wall_ms": 10.93,
+      "released_ms": 8.275,
+      "cpu_ms": 8.324,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 1,
+      "variant": "stock",
+      "command": "git status --short",
+      "wall_ms": 616.939,
+      "released_ms": 614.076,
+      "cpu_ms": 8.832,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 2,
+      "variant": "stock",
+      "command": "git status --short",
+      "wall_ms": 626.291,
+      "released_ms": 623.574,
+      "cpu_ms": 9.094,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 2,
+      "variant": "enabled",
+      "command": "git status --short",
+      "wall_ms": 10.793,
+      "released_ms": 7.447,
+      "cpu_ms": 7.835,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 3,
+      "variant": "enabled",
+      "command": "git status --short",
+      "wall_ms": 10.549,
+      "released_ms": 7.976,
+      "cpu_ms": 8.119,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 3,
+      "variant": "stock",
+      "command": "git status --short",
+      "wall_ms": 617.406,
+      "released_ms": 614.63,
+      "cpu_ms": 8.846,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 4,
+      "variant": "stock",
+      "command": "git status --short",
+      "wall_ms": 614.558,
+      "released_ms": 611.864,
+      "cpu_ms": 9.593,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 4,
+      "variant": "enabled",
+      "command": "git status --short",
+      "wall_ms": 9.815,
+      "released_ms": 7.241,
+      "cpu_ms": 7.636,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 5,
+      "variant": "enabled",
+      "command": "git status --short",
+      "wall_ms": 10.41,
+      "released_ms": 7.626,
+      "cpu_ms": 8.235,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 5,
+      "variant": "stock",
+      "command": "git status --short",
+      "wall_ms": 655.293,
+      "released_ms": 653.068,
+      "cpu_ms": 8.767,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 6,
+      "variant": "stock",
+      "command": "git status --short",
+      "wall_ms": 619.724,
+      "released_ms": 616.535,
+      "cpu_ms": 10.287,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 6,
+      "variant": "enabled",
+      "command": "git status --short",
+      "wall_ms": 10.556,
+      "released_ms": 7.358,
+      "cpu_ms": 8.104,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 7,
+      "variant": "enabled",
+      "command": "git status --short",
+      "wall_ms": 10.741,
+      "released_ms": 8.107,
+      "cpu_ms": 8.043,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 7,
+      "variant": "stock",
+      "command": "git status --short",
+      "wall_ms": 618.526,
+      "released_ms": 615.951,
+      "cpu_ms": 8.898,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 8,
+      "variant": "stock",
+      "command": "git status --short",
+      "wall_ms": 609.069,
+      "released_ms": 606.184,
+      "cpu_ms": 9.305,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 8,
+      "variant": "enabled",
+      "command": "git status --short",
+      "wall_ms": 11.108,
+      "released_ms": 7.601,
+      "cpu_ms": 8.208,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 0,
+      "variant": "stock",
+      "command": "python3 -B check.py",
+      "wall_ms": 640.932,
+      "released_ms": 638.408,
+      "cpu_ms": 20.971,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 0,
+      "variant": "enabled",
+      "command": "python3 -B check.py",
+      "wall_ms": 22.13,
+      "released_ms": 18.888,
+      "cpu_ms": 18.991,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 1,
+      "variant": "enabled",
+      "command": "python3 -B check.py",
+      "wall_ms": 22.636,
+      "released_ms": 19.652,
+      "cpu_ms": 19.416,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 1,
+      "variant": "stock",
+      "command": "python3 -B check.py",
+      "wall_ms": 628.084,
+      "released_ms": 625.033,
+      "cpu_ms": 20.471,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 2,
+      "variant": "stock",
+      "command": "python3 -B check.py",
+      "wall_ms": 615.466,
+      "released_ms": 612.28,
+      "cpu_ms": 20.587,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 2,
+      "variant": "enabled",
+      "command": "python3 -B check.py",
+      "wall_ms": 22.401,
+      "released_ms": 19.571,
+      "cpu_ms": 19.258,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 3,
+      "variant": "enabled",
+      "command": "python3 -B check.py",
+      "wall_ms": 22.62,
+      "released_ms": 19.689,
+      "cpu_ms": 19.696,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 3,
+      "variant": "stock",
+      "command": "python3 -B check.py",
+      "wall_ms": 622.975,
+      "released_ms": 619.226,
+      "cpu_ms": 20.494,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 4,
+      "variant": "stock",
+      "command": "python3 -B check.py",
+      "wall_ms": 618.303,
+      "released_ms": 615.355,
+      "cpu_ms": 20.24,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 4,
+      "variant": "enabled",
+      "command": "python3 -B check.py",
+      "wall_ms": 23.707,
+      "released_ms": 20.417,
+      "cpu_ms": 19.866,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 5,
+      "variant": "enabled",
+      "command": "python3 -B check.py",
+      "wall_ms": 22.458,
+      "released_ms": 19.059,
+      "cpu_ms": 19.118,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 5,
+      "variant": "stock",
+      "command": "python3 -B check.py",
+      "wall_ms": 626.666,
+      "released_ms": 623.525,
+      "cpu_ms": 20.895,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 6,
+      "variant": "stock",
+      "command": "python3 -B check.py",
+      "wall_ms": 620.067,
+      "released_ms": 616.417,
+      "cpu_ms": 20.651,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 6,
+      "variant": "enabled",
+      "command": "python3 -B check.py",
+      "wall_ms": 23.99,
+      "released_ms": 20.86,
+      "cpu_ms": 20.411,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 7,
+      "variant": "enabled",
+      "command": "python3 -B check.py",
+      "wall_ms": 24.042,
+      "released_ms": 20.608,
+      "cpu_ms": 20.349,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 7,
+      "variant": "stock",
+      "command": "python3 -B check.py",
+      "wall_ms": 619.174,
+      "released_ms": 615.801,
+      "cpu_ms": 20.314,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 8,
+      "variant": "stock",
+      "command": "python3 -B check.py",
+      "wall_ms": 617.528,
+      "released_ms": 614.714,
+      "cpu_ms": 20.242,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 8,
+      "variant": "enabled",
+      "command": "python3 -B check.py",
+      "wall_ms": 22.736,
+      "released_ms": 19.511,
+      "cpu_ms": 19.317,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 0,
+      "variant": "stock",
+      "command": "git diff",
+      "wall_ms": 609.535,
+      "released_ms": 605.917,
+      "cpu_ms": 10.064,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 0,
+      "variant": "enabled",
+      "command": "git diff",
+      "wall_ms": 10.814,
+      "released_ms": 7.93,
+      "cpu_ms": 7.917,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 1,
+      "variant": "enabled",
+      "command": "git diff",
+      "wall_ms": 10.438,
+      "released_ms": 7.169,
+      "cpu_ms": 7.813,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 1,
+      "variant": "stock",
+      "command": "git diff",
+      "wall_ms": 637.935,
+      "released_ms": 635.275,
+      "cpu_ms": 9.521,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 2,
+      "variant": "stock",
+      "command": "git diff",
+      "wall_ms": 646.832,
+      "released_ms": 643.386,
+      "cpu_ms": 9.636,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 2,
+      "variant": "enabled",
+      "command": "git diff",
+      "wall_ms": 11.701,
+      "released_ms": 8.488,
+      "cpu_ms": 8.904,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 3,
+      "variant": "enabled",
+      "command": "git diff",
+      "wall_ms": 10.765,
+      "released_ms": 8.054,
+      "cpu_ms": 8.341,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 3,
+      "variant": "stock",
+      "command": "git diff",
+      "wall_ms": 650.393,
+      "released_ms": 646.805,
+      "cpu_ms": 10.434,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 4,
+      "variant": "stock",
+      "command": "git diff",
+      "wall_ms": 655.175,
+      "released_ms": 651.702,
+      "cpu_ms": 9.151,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 4,
+      "variant": "enabled",
+      "command": "git diff",
+      "wall_ms": 11.073,
+      "released_ms": 8.318,
+      "cpu_ms": 8.351,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 5,
+      "variant": "enabled",
+      "command": "git diff",
+      "wall_ms": 9.879,
+      "released_ms": 6.992,
+      "cpu_ms": 7.267,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 5,
+      "variant": "stock",
+      "command": "git diff",
+      "wall_ms": 634.89,
+      "released_ms": 632.338,
+      "cpu_ms": 8.908,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 6,
+      "variant": "stock",
+      "command": "git diff",
+      "wall_ms": 622.993,
+      "released_ms": 619.615,
+      "cpu_ms": 9.831,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 6,
+      "variant": "enabled",
+      "command": "git diff",
+      "wall_ms": 10.016,
+      "released_ms": 7.101,
+      "cpu_ms": 7.642,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 7,
+      "variant": "enabled",
+      "command": "git diff",
+      "wall_ms": 11.011,
+      "released_ms": 8.207,
+      "cpu_ms": 8.149,
+      "launcher_errors": 0,
+      "correct": 1
+    },
+    {
+      "pair": 7,
+      "variant": "stock",
+      "command": "git diff",
+      "wall_ms": 603.691,
+      "released_ms": 601.171,
+      "cpu_ms": 8.26,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 8,
+      "variant": "stock",
+      "command": "git diff",
+      "wall_ms": 614.086,
+      "released_ms": 611.317,
+      "cpu_ms": 9.35,
+      "launcher_errors": 2,
+      "correct": 1
+    },
+    {
+      "pair": 8,
+      "variant": "enabled",
+      "command": "git diff",
+      "wall_ms": 10.958,
+      "released_ms": 8.335,
+      "cpu_ms": 8.691,
+      "launcher_errors": 0,
+      "correct": 1
+    }
+  ],
+  "login": false,
+  "brew": false,
+  "writable_chains": true,
+  "profile": "read-only",
+  "workers": 1,
+  "waiters": 0,
+  "trials": 9,
+  "sha256": "9886ef0215a62793f6b1bfcd6bcd059d194c80495fb787e21dffa48b36ed1632",
+  "codex": "codex-cli 0.177.3"
+}

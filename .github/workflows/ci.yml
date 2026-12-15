@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Test (${{ matrix.tools }})
+    runs-on: macos-26
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tools: Xcode
+            developer_dir: /Applications/Xcode.app/Contents/Developer
+          - tools: Command Line Tools
+            developer_dir: /Library/Developer/CommandLineTools
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Select the developer tools
+        env:
+          DIR: ${{ matrix.developer_dir }}
+        run: sudo xcode-select --switch "$DIR"
+      - name: Format and lint
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+      - name: Check the oldest supported Rust
+        run: |
+          rustup toolchain install 1.89 --profile minimal
+          cargo +1.89 check --locked
+      - name: Unit tests and release build
+        run: |
+          cargo test --locked
+          cargo build --locked --release
+      - name: Install the Codex CLI for its sandbox
+        env:
+          VERSION: 0.177.3
+          SHA256: f6b0aa9a547a3e51c160103e7bc75d5070842e8986d9b134b52d25ee4b70ba34
+        run: |
+          curl -fsSLo codex.tar.gz "https://github.com/openai/codex/releases/download/rust-v$VERSION/codex-aarch64-apple-darwin.tar.gz"
+          echo "$SHA256  codex.tar.gz" | shasum -a 256 -c
+          mkdir "$RUNNER_TEMP/codex"
+          tar -xzf codex.tar.gz -C "$RUNNER_TEMP/codex"
+          mv "$RUNNER_TEMP/codex/codex-aarch64-apple-darwin" "$RUNNER_TEMP/codex/codex"
+          echo "$RUNNER_TEMP/codex" >> "$GITHUB_PATH"
+      - name: Check this Mac's developer tools
+        run: target/release/swarmanything check
+      - name: Shell tests
+        run: python3 tests/test_shell.py

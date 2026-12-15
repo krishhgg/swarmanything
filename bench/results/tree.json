@@ -1,0 +1,18 @@
+{
+  "workers": 32,
+  "trials": 5,
+  "runs": [
+    {"pair": 0, "variant": "stock", "correct": 32, "launcher_errors": 64, "samples": 366, "peak_processes": 128, "peak_footprint_mib": 1421.98, "xcodebuild_seen": 96, "peak_xcodebuild": 32, "xcodebuild_sampled_cpu_s": 28.2321, "xcodebuild_sampled_energy_j": 56.9848, "peak_xcodebuild_mib": 1249.51},
+    {"pair": 0, "variant": "enabled", "correct": 32, "launcher_errors": 0, "samples": 9, "peak_processes": 64, "peak_footprint_mib": 77.83, "xcodebuild_seen": 0, "peak_xcodebuild": 0, "xcodebuild_sampled_cpu_s": 0.0, "xcodebuild_sampled_energy_j": 0.0, "peak_xcodebuild_mib": 0.0},
+    {"pair": 1, "variant": "enabled", "correct": 32, "launcher_errors": 0, "samples": 9, "peak_processes": 63, "peak_footprint_mib": 68.78, "xcodebuild_seen": 0, "peak_xcodebuild": 0, "xcodebuild_sampled_cpu_s": 0.0, "xcodebuild_sampled_energy_j": 0.0, "peak_xcodebuild_mib": 0.0},
+    {"pair": 1, "variant": "stock", "correct": 32, "launcher_errors": 64, "samples": 374, "peak_processes": 128, "peak_footprint_mib": 1304.42, "xcodebuild_seen": 96, "peak_xcodebuild": 32, "xcodebuild_sampled_cpu_s": 28.4775, "xcodebuild_sampled_energy_j": 56.5035, "peak_xcodebuild_mib": 1137.15},
+    {"pair": 2, "variant": "stock", "correct": 32, "launcher_errors": 64, "samples": 365, "peak_processes": 128, "peak_footprint_mib": 1632.14, "xcodebuild_seen": 96, "peak_xcodebuild": 32, "xcodebuild_sampled_cpu_s": 29.111, "xcodebuild_sampled_energy_j": 55.3867, "peak_xcodebuild_mib": 1459.42},
+    {"pair": 2, "variant": "enabled", "correct": 32, "launcher_errors": 0, "samples": 8, "peak_processes": 64, "peak_footprint_mib": 92.71, "xcodebuild_seen": 0, "peak_xcodebuild": 0, "xcodebuild_sampled_cpu_s": 0.0, "xcodebuild_sampled_energy_j": 0.0, "peak_xcodebuild_mib": 0.0},
+    {"pair": 3, "variant": "enabled", "correct": 32, "launcher_errors": 0, "samples": 9, "peak_processes": 59, "peak_footprint_mib": 96.16, "xcodebuild_seen": 0, "peak_xcodebuild": 0, "xcodebuild_sampled_cpu_s": 0.0, "xcodebuild_sampled_energy_j": 0.0, "peak_xcodebuild_mib": 0.0},
+    {"pair": 3, "variant": "stock", "correct": 32, "launcher_errors": 64, "samples": 383, "peak_processes": 128, "peak_footprint_mib": 1320.45, "xcodebuild_seen": 96, "peak_xcodebuild": 32, "xcodebuild_sampled_cpu_s": 29.0837, "xcodebuild_sampled_energy_j": 55.9093, "peak_xcodebuild_mib": 1148.03},
+    {"pair": 4, "variant": "stock", "correct": 32, "launcher_errors": 64, "samples": 366, "peak_processes": 128, "peak_footprint_mib": 1436.48, "xcodebuild_seen": 96, "peak_xcodebuild": 32, "xcodebuild_sampled_cpu_s": 28.3772, "xcodebuild_sampled_energy_j": 54.9273, "peak_xcodebuild_mib": 1269.15},
+    {"pair": 4, "variant": "enabled", "correct": 32, "launcher_errors": 0, "samples": 9, "peak_processes": 64, "peak_footprint_mib": 76.25, "xcodebuild_seen": 0, "peak_xcodebuild": 0, "xcodebuild_sampled_cpu_s": 0.0, "xcodebuild_sampled_energy_j": 0.0, "peak_xcodebuild_mib": 0.0}
+  ],
+  "sha256": "c9e269bd0c13a5822dd3479ef8728b981a64c2999965ef5227e04a5c9dc66202",
+  "codex": "codex-cli 0.177.3"
+}
