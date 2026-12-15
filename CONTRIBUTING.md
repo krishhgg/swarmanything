@@ -2,7 +2,7 @@
 
 Small, focused fixes are the easiest to merge. Open an issue before you build a feature or change which commands qualify.
 
-You need a Mac with Xcode or the Command Line Tools, Rust 1.89 or later, and the [Codex CLI](https://developers.openai.com/codex/cli). The tests use its sandbox. They don't sign in or call a model.
+You need a Mac with Xcode, Rust 1.89 or later, and the [Codex CLI](https://developers.openai.com/codex/cli). The tests use its sandbox. They don't sign in or call a model.
 
 ```bash
 cargo fmt --check

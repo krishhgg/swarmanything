@@ -1,6 +1,6 @@
 # How it works
 
-On a Mac, `/usr/bin/git` and `/usr/bin/python3` are small launchers. They ask Xcode where the real tool is, save the answer in a temporary cache and run the tool. Codex's read-only sandbox blocks that cache, so every command repeats the search.
+On a Mac, `/usr/bin/git` and `/usr/bin/python3` are small launchers. They ask Xcode where the real tool is, save the answer in a temporary cache and run the tool. Codex's read-only sandbox blocks that cache, so every command repeats the search. With Xcode selected, the search starts `xcodebuild` and takes about half a second. With only the Command Line Tools it takes a few milliseconds.
 
 `swarmanything install` records which tools Xcode has selected. When an agent starts a Zsh command that qualifies, the hook points `git` or `python3` at that tool for that one shell. It also sets the four environment variables the launcher would have set. The sandbox, exit codes and error messages from the tool stay the same. Only the launcher's two cache warnings go away.
 
@@ -14,7 +14,7 @@ All of these must hold. Anything else runs through Apple's launcher.
 - It is one command, or a chain of `git status`, `diff`, `log`, `show`, `rev-parse` and `ls-files` joined by `&&`. Pipes, substitutions and other command lists don't qualify.
 - The recorded Xcode files are unchanged, and no override such as `DEVELOPER_DIR` or `VIRTUAL_ENV` is set.
 
-Xcode must be at `/Applications/Xcode.app`, or you can use the Command Line Tools. `swarmanything check` tells you whether your setup matches.
+Xcode must be at `/Applications/Xcode.app`. The Command Line Tools also work, with less to gain. `swarmanything check` tells you whether your setup matches, and `xcode-select -p` shows which one is selected.
 
 ## Two smaller shortcuts
 

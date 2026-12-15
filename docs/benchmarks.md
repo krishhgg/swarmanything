@@ -1,6 +1,6 @@
 # Benchmarks
 
-All runs used one M6 Mac mini with 16 GB of memory, macOS 27, Codex CLI 0.177.3 and Claude Code 2.1.346. The Mac was also doing other work. Each row compares the usual setup with swarmanything on the same task, and the order alternated between pairs. Times are medians. The raw data is in [bench/results](../bench/results).
+All runs used one M6 Mac mini with 16 GB of memory, macOS 27, Codex CLI 0.177.3 and Claude Code 2.1.346. The Mac was also doing other work. Each row compares the usual setup with swarmanything on the same task, and the order alternated between pairs. Times are medians. Xcode was the selected developer tool. The raw data is in [bench/results](../bench/results).
 
 We didn't measure temperature, fan speed or power at the wall.
 
@@ -16,6 +16,13 @@ We didn't measure temperature, fan speed or power at the wall.
 | `python3 -B check.py` | 100 | 5 | 13,125 ms | 435 ms | [active](../bench/results/active.json) |
 
 Every command's output matched the expected bytes on both sides.
+
+The gain depends on Xcode. We also timed `git rev-parse` in the same sandbox with each set of developer tools, seven runs each and without a shell.
+
+| Selected tools | Apple's launcher | The real `git` |
+| --- | ---: | ---: |
+| Xcode | 539 ms | 2.5 ms |
+| Command Line Tools | 5.1 ms | 2.2 ms |
 
 ## Memory in a read-only Codex sandbox
 
