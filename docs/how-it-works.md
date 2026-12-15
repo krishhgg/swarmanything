@@ -2,7 +2,7 @@
 
 On a Mac, `/usr/bin/git` and `/usr/bin/python3` are small launchers. They ask Xcode where the real tool is, save the answer in a temporary cache and run the tool. Codex's read-only sandbox blocks that cache, so every command repeats the search. With Xcode selected, the search starts `xcodebuild` and takes about half a second. With only the Command Line Tools it takes a few milliseconds.
 
-`swarmanything install` records which tools Xcode has selected. When an agent starts a Zsh command that qualifies, the hook points `git` or `python3` at that tool for that one shell. It also sets the four environment variables the launcher would have set. The sandbox, exit codes and error messages from the tool stay the same. Only the launcher's two cache warnings go away.
+`swarmanything install` records which tools Xcode has selected. When an agent starts a Zsh command that qualifies, the hook points `git` or `python3` at that tool for that one shell. It also sets the four environment variables the launcher would have set. The sandbox, exit codes and error messages from the tool stay the same. Only Apple's own warnings about the failed lookup go away.
 
 ## When a command qualifies
 

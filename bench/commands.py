@@ -29,6 +29,17 @@ LAUNCHER = re.compile(
     rb"^(git|python3): warning: confstr\(\) failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
     rb"\1: error: couldn't create cache file '/tmp/xcrun_db-[\w-]+' \(errno=Operation not permitted\)\n",
     re.MULTILINE)
+# On some Macs the xcodebuild that the launcher starts also prints these two lines.
+XCODEBUILD = re.compile(
+    rb"^\d{4}-\d\d-\d\d [\d:.]+ xcodebuild\[\d+:\d+\] "
+    rb"(?: DVTFilePathFSEvents: Failed to start fs event stream\."
+    rb"|\[MT\] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr\(3\), .*)\n",
+    re.MULTILINE)
+
+
+def without_lookup_noise(stderr):
+    """Drop what Apple's launcher prints about its own lookup. Keep everything from the tool."""
+    return XCODEBUILD.sub(b"", LAUNCHER.sub(b"", stderr))
 
 
 libc = ctypes.CDLL(None, use_errno=True)
@@ -125,7 +136,7 @@ def batch(base, command, variant, expected, login):
         replies = [p.communicate(timeout=90) for p in processes]
         end, used = time.perf_counter(), cpu() - start_cpu
         for proc, (out, err), want in zip(processes, replies, expected):
-            other, count = LAUNCHER.subn(b"", err)
+            other, count = without_lookup_noise(err), len(LAUNCHER.findall(err))
             if proc.returncode != 0 or other or out != want:
                 raise RuntimeError(f"{variant} {command} failed validation, exit {proc.returncode}, "
                                    f"{len(other)} unexpected stderr bytes, stdout match {out == want}")

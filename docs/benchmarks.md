@@ -24,6 +24,8 @@ The gain depends on Xcode. We also timed `git rev-parse` in the same sandbox wit
 | Xcode | 539 ms | 2.5 ms |
 | Command Line Tools | 5.1 ms | 2.2 ms |
 
+A Mac that isn't set up for development can be much slower. On two of GitHub's clean macOS 26 machines with Xcode, one `git --version` in the sandbox took 3.1 and 6.3 seconds through the launcher, and 0.03 and 0.11 seconds without it. Those are single runs.
+
 ## Memory in a read-only Codex sandbox
 
 Five pairs of 32 `git status` commands at once, from [tree](../bench/results/tree.json).

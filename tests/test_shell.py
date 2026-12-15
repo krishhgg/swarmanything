@@ -14,7 +14,11 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "bench"))
-from commands import LAUNCHER, TOOL, lock_bench
+from commands import LAUNCHER, TOOL, lock_bench, without_lookup_noise
+
+
+def lookups(result):
+    return without_lookup_noise(result.stderr), len(LAUNCHER.findall(result.stderr))
 
 
 class Tools(unittest.TestCase):
@@ -246,7 +250,7 @@ class Tools(unittest.TestCase):
             for flags in ["-c", "-lc"]:
                 a, b = [self.shell(prefix + script, flags=flags) for prefix in ("", "/usr/bin/")]
                 self.assertEqual((a.returncode, b.returncode, a.stderr), (0, 0, b""))
-                self.assertEqual(LAUNCHER.sub(b"", b.stderr), b"")
+                self.assertEqual(without_lookup_noise(b.stderr), b"")
                 self.assertTrue(sorted(a.stdout.split(b"\0")) == sorted(b.stdout.split(b"\0")),
                                 f"{script.split()[0]} {flags} environment differs")
 
@@ -293,7 +297,7 @@ class Tools(unittest.TestCase):
             fast = self.shell(script)
             self.assertEqual(stock.returncode, status)
             self.assertEqual((fast.returncode, fast.stdout, fast.stderr),
-                             (status, stock.stdout, LAUNCHER.sub(b"", stock.stderr)))
+                             (status, stock.stdout, without_lookup_noise(stock.stderr)))
             if status:
                 self.assertEqual(fast.stdout, b"")
             else:
@@ -361,7 +365,7 @@ class Tools(unittest.TestCase):
                     self.assertNotEqual(stock.returncode, 0)
                 self.assertEqual(stock.returncode, enabled.returncode)
                 self.assertEqual(stock.stdout, enabled.stdout)
-                self.assertEqual(LAUNCHER.sub(b"", stock.stderr), enabled.stderr)
+                self.assertEqual(without_lookup_noise(stock.stderr), enabled.stderr)
                 self.assertNotIn(b"xcrun_db-", enabled.stderr)
 
     def test_cli_sandbox_is_still_read_only(self):
@@ -403,8 +407,8 @@ class Tools(unittest.TestCase):
             self.rc.write_text(setting + "\n" + original)
             stock = self.shell("git --version", SWARMANYTHING_DISABLE="1")
             fast = self.shell("git --version")
-            self.assertEqual((fast.returncode, fast.stdout, LAUNCHER.subn(b"", fast.stderr)),
-                             (stock.returncode, stock.stdout, LAUNCHER.subn(b"", stock.stderr)), setting)
+            self.assertEqual((fast.returncode, fast.stdout, lookups(fast)),
+                             (stock.returncode, stock.stdout, lookups(stock)), setting)
 
     def test_fallback(self):
         self.setup_tool()
@@ -413,7 +417,7 @@ class Tools(unittest.TestCase):
         prefix = re.compile(rb"^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+ xcodebuild\[\d+:\d+\]", re.M)
 
         def messages(result):
-            return prefix.sub(b"xcodebuild", LAUNCHER.sub(b"", result.stderr)).splitlines()
+            return prefix.sub(b"xcodebuild", without_lookup_noise(result.stderr)).splitlines()
 
         for override in ({"VIRTUAL_ENV": "/tmp/custom"}, {"SDKROOT": "macosx"},
                          {"DEVELOPER_DIR": "/Library/Developer/CommandLineTools"},
