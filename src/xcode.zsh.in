@@ -41,5 +41,5 @@
      ) = "/usr/bin/$name"$'\n'@DEVELOPER@ ]] 2>/dev/null || return 0
   # Let zsh decide whether to exec the command. A shell function would leave
   # an extra parent alive and change SHLVL for a one-line command.
-  builtin alias -- "$name=command /usr/bin/env _=/usr/bin/$name ${extra}MANPATH=@MANPATH@\"\${MANPATH-}\" @DEVELOPER@/usr/bin/$name"
+  builtin alias -- "$name=command /usr/bin/env _=/usr/bin/$name ${extra}MANPATH=@MANPATH@\"\${MANPATH-}\" @BIN@/$name"
 }

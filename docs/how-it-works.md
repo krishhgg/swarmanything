@@ -14,7 +14,7 @@ All of these must hold. Anything else runs through Apple's launcher.
 - It is one command, or a chain of `git status`, `diff`, `log`, `show`, `rev-parse` and `ls-files` joined by `&&`. Pipes, substitutions and other command lists don't qualify.
 - The recorded Xcode files are unchanged, and no override such as `DEVELOPER_DIR` or `VIRTUAL_ENV` is set.
 
-Xcode must be at `/Applications/Xcode.app`. The Command Line Tools also work, with less to gain. `swarmanything check` tells you whether your setup matches, and `xcode-select -p` shows which one is selected.
+Xcode must be in `/Applications`, under any version name. The Command Line Tools also work, with less to gain. `swarmanything check` tells you whether your setup matches, and `xcode-select -p` shows which one is selected.
 
 ## Two smaller shortcuts
 

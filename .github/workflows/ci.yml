@@ -21,8 +21,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # On these runners Xcode.app is a link to a versioned copy. Test both paths.
           - tools: Xcode
             developer_dir: /Applications/Xcode.app/Contents/Developer
+          - tools: Xcode, versioned folder
+            developer_dir: /Applications/Xcode.app/Contents/Developer
+            resolve: true
           - tools: Command Line Tools
             developer_dir: /Library/Developer/CommandLineTools
     steps:
@@ -32,7 +36,11 @@ jobs:
       - name: Select the developer tools
         env:
           DIR: ${{ matrix.developer_dir }}
-        run: sudo xcode-select --switch "$DIR"
+          RESOLVE: ${{ matrix.resolve }}
+        run: |
+          if [ "$RESOLVE" = true ]; then DIR=$(realpath "$DIR"); fi
+          sudo xcode-select --switch "$DIR"
+          xcode-select --print-path
       - name: Format and lint
         run: |
           rustup toolchain install stable --profile minimal --component rustfmt,clippy

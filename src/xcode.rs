@@ -12,10 +12,6 @@ pub const FILE: &str = "xcode.zsh";
 const TOOLS: [&str; 2] = ["git", "python3"];
 const SELECT: &str = "/usr/bin/xcode-select";
 const LOOKUP: &str = "/usr/bin/xcrun";
-const DEVS: [&str; 2] = [
-    "/Applications/Xcode.app/Contents/Developer",
-    "/Library/Developer/CommandLineTools",
-];
 const ADDED: [&str; 4] = ["SDKROOT", "CPATH", "LIBRARY_PATH", "MANPATH"];
 
 fn clean(path: &str) -> Command {
@@ -37,11 +33,20 @@ fn read(cmd: &mut Command) -> Result<String> {
     Ok(String::from_utf8(result.stdout)?)
 }
 
+/// Xcode in /Applications under any version name, or the Command Line Tools.
+fn supported(path: &str) -> bool {
+    path == "/Library/Developer/CommandLineTools"
+        || path
+            .strip_prefix("/Applications/Xcode")
+            .and_then(|s| s.strip_suffix(".app/Contents/Developer"))
+            .is_some_and(|version| !version.contains('/'))
+}
+
 fn developer() -> Result<String> {
     let path = read(clean(SELECT).arg("-p"))?;
     let path = path.trim_end();
-    if !DEVS.contains(&path) {
-        return Err("custom developer directory, using the system launchers".into());
+    if !supported(path) {
+        return Err(format!("xcode-select points to {path}, which isn't Xcode in /Applications or the Command Line Tools").into());
     }
     Ok(path.to_owned())
 }
@@ -104,10 +109,13 @@ pub fn probe() -> Result<Value> {
     let sdk = added.get("SDKROOT").ok_or("no SDK reported")?;
     let man = added.get("MANPATH").ok_or("no manual path reported")?;
     let files = fingerprint(&dev, sdk)?;
+    // Xcode.app can be a link to a versioned copy. Apple's launcher runs the real path.
+    let bin = format!("{}/usr/bin", fs::canonicalize(&dev)?.display());
     for tool in TOOLS {
-        let path = format!("{dev}/usr/bin/{tool}");
-        if read(clean(LOOKUP).args(["--find", tool]))?.trim_end() != path {
-            return Err("unexpected developer tool selection".into());
+        let path = format!("{bin}/{tool}");
+        let found = read(clean(LOOKUP).args(["--find", tool]))?;
+        if found.trim_end() != path {
+            return Err(format!("expected {path}, but xcrun found {}", found.trim_end()).into());
         }
         for explicit in [false, true] {
             let mut input = Vars::new();
@@ -124,7 +132,7 @@ pub fn probe() -> Result<Value> {
             }
         }
     }
-    Ok(json!({"format": 1, "developer": dev, "added": added, "files": files}))
+    Ok(json!({"format": 1, "developer": dev, "bin": bin, "added": added, "files": files}))
 }
 
 pub fn load(dir: &Path) -> Result<Value> {
@@ -155,6 +163,7 @@ fn literal(value: &Value) -> Result<String> {
 pub fn script(profile: &Value) -> Result<String> {
     let mut code =
         include_str!("xcode.zsh.in").replace("@DEVELOPER@", &literal(&profile["developer"])?);
+    code = code.replace("@BIN@", &literal(&profile["bin"])?);
     for key in ADDED {
         code = code.replace(&format!("@{key}@"), &literal(&profile["added"][key])?);
     }
@@ -193,4 +202,30 @@ pub fn compare_chains(root: &Path, hook: &str) -> Result<Value> {
             .args(["-fc", &code]);
         cmd
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::supported;
+
+    #[test]
+    fn xcode_locations() {
+        for path in [
+            "/Library/Developer/CommandLineTools",
+            "/Applications/Xcode.app/Contents/Developer",
+            "/Applications/Xcode-beta.app/Contents/Developer",
+            "/Applications/Xcode_26.4.1.app/Contents/Developer",
+        ] {
+            assert!(supported(path), "{path}");
+        }
+        for path in [
+            "",
+            "/Applications/Other.app/Contents/Developer",
+            "/Applications/Xcode/My.app/Contents/Developer",
+            "/Applications/Xcode.app/Contents/Developer/usr",
+            "/Users/me/Xcode.app/Contents/Developer",
+        ] {
+            assert!(!supported(path), "{path}");
+        }
+    }
 }
