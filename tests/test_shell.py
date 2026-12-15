@@ -207,7 +207,12 @@ class Tools(unittest.TestCase):
         self.setup_tool("uninstall", ok=False)
         self.assertEqual(target.read_text(), "mine")
 
+    def apple_tools_first(self):
+        """Login shells put /usr/local/bin first, and some Macs have another python3 there."""
+        (self.base / ".zprofile").write_text(f"export PATH={self.env['PATH']}\n")
+
     def test_selection_and_overrides(self):
+        self.apple_tools_first()
         self.setup_tool()
         query = 'whence -w git python3; print -r -- "$commands[git]" "$commands[python3]"'
         stock = b"git: command\npython3: command\n/usr/bin/git /usr/bin/python3\n"
@@ -233,6 +238,7 @@ class Tools(unittest.TestCase):
         self.assertEqual(self.shell('git() { echo function; }; git').stdout, b"function\n")
 
     def test_complete_child_environment(self):
+        self.apple_tools_first()
         self.setup_tool()
         commands = ["git -c 'alias.probe=!/usr/bin/env -0' probe",
                     r"""python3 -B -c 'import os,sys;sys.stdout.buffer.write(b"\0".join(k+b"="+v for k,v in os.environb.items()))'"""]

@@ -21,7 +21,7 @@ fn hook(writable_chains: bool) -> String {
     include_str!("hook.zsh.in").replace("@WRITABLE@", condition)
 }
 
-fn user_id() -> u32 {
+pub fn user_id() -> u32 {
     nix::unistd::geteuid().as_raw()
 }
 

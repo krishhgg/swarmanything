@@ -1,5 +1,5 @@
 //! Preserve Apple's tool choice and child environment for repeated lookups.
-use super::{Result, compare};
+use super::{Result, compare, install::user_id};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
 use std::fmt::Write;
@@ -59,8 +59,12 @@ fn fingerprint(dev: &str, sdk: &str) -> Result<Value> {
         &format!("{dev}/usr/bin/python3"),
     ] {
         let m = fs::metadata(path)?;
-        if m.uid() != 0 || m.mode() & 0o002 != 0 {
-            return Err("expected system-owned developer tools".into());
+        // Xcode from the App Store belongs to root. A downloaded copy belongs to the user.
+        if ![0, user_id()].contains(&m.uid()) || m.mode() & 0o002 != 0 {
+            return Err(format!(
+                "{path} must belong to you or root, and not be writable by everyone"
+            )
+            .into());
         }
         files.push((path.to_owned(), m.dev(), m.ino(), m.ctime(), m.len()));
     }
